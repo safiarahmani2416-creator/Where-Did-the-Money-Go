@@ -1,0 +1,166 @@
+/* ===== 1. الألوان والمتغيرات / Design tokens ===== */
+:root{
+  /* لوحة هادئة للبطاقات والعناصر / calm palette for cards and controls */
+  --card:#FAF8F5; --ink:#1e293b; --ink2:#475569;      /* الحبر الكحلي نفسه في العنوان والشبكة / same navy as the title and grid */
+  --sage:#5F7A72; --slate:#33455f; --sand:#D9755B; --gold:#E8A91F;
+  --cta:color-mix(in srgb,var(--sand) 72%,var(--ink));            /* برتقالي محروق لأزرار الإجراء كلون العنوان / terracotta for action buttons, echoing the title */
+  --on-fill:#ffffff;
+  --sand-d:color-mix(in srgb,var(--sand) 68%,var(--ink));          /* درجة أغمق للنص الصغير / darker shade for small text */
+  --line:rgba(30,41,59,.15);
+  --t-sage:color-mix(in srgb,var(--sage) 13%,var(--card));
+  --t-slate:color-mix(in srgb,var(--slate) 13%,var(--card));
+  --t-sand:color-mix(in srgb,var(--sand) 16%,var(--card));
+  --field:color-mix(in srgb,var(--ink) 4%,var(--card));
+  --shadow:0 1px 2px rgba(35,39,47,.05),0 8px 24px rgba(35,39,47,.06);
+  --shadow-up:0 2px 4px rgba(35,39,47,.06),0 14px 32px rgba(35,39,47,.11);
+  --ease:cubic-bezier(.22,1,.36,1);
+  /* خلفية الدفتر والرأس الأصلية كما هي / original notebook page and hero colours, unchanged */
+  --bg:#f7f9f5; --grid:rgba(30,41,59,.17);
+  --h-ink:#1e293b; --h-coral:#e76f51; --h-gold:#ffb703;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --card:#1f2926; --ink:#E8ECEA; --ink2:#B4BEBA; --sage:#86A89D; --slate:#8FB2C9; --sand:#DC9A83; --on-fill:#14181c;
+  --line:rgba(232,236,234,.16); --shadow:0 8px 24px rgba(0,0,0,.35); --shadow-up:0 14px 32px rgba(0,0,0,.45);
+  --bg:#161f1b; --grid:rgba(232,239,233,.16); --h-ink:#e8efe9; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --card:#1f2926; --ink:#E8ECEA; --ink2:#B4BEBA; --sage:#86A89D; --slate:#8FB2C9; --sand:#DC9A83; --on-fill:#14181c;
+  --line:rgba(232,236,234,.16); --shadow:0 8px 24px rgba(0,0,0,.35); --shadow-up:0 14px 32px rgba(0,0,0,.45);
+  --bg:#161f1b; --grid:rgba(232,239,233,.16); --h-ink:#e8efe9; color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+
+/* ===== 2. خلفية دفتر الرسم البياني (دون تغيير) / Graph-paper page (unchanged) ===== */
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; width:100%; color:var(--ink); overflow-x:hidden;
+  font-family:"Cairo","Nunito",system-ui,sans-serif; line-height:1.55;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+button,input{font:inherit;color:inherit} button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+
+/* حلقات الدفتر / Spiral binder rings */
+.rings{display:flex;justify-content:space-between;gap:24px;height:34px;overflow:hidden;padding-top:8px;background:linear-gradient(#fffdf9,#fffdf9) top/100% 22px no-repeat;border-bottom:2px solid var(--h-ink)}
+.rings span{flex:none;width:12px;height:26px;border:2px solid var(--h-ink);border-radius:8px;background:var(--bg);box-shadow:inset 0 -5px 0 var(--grid)}
+
+/* عملات عائمة / Floating coins */
+.coin{position:fixed;pointer-events:none;z-index:0;filter:drop-shadow(0 6px 8px rgba(30,41,59,.2));animation:coinFloat 7s ease-in-out infinite}
+.c1{width:96px;top:14%;inset-inline-start:1.5%}
+.c2{width:40px;top:36%;inset-inline-end:3%;animation-duration:5s;animation-delay:1s}
+.c3{width:46px;bottom:14%;inset-inline-start:4%;animation-duration:6s;animation-delay:2s}
+.c4{width:84px;top:60%;inset-inline-end:1.5%;animation-duration:8s;animation-delay:.5s}
+.c5{width:32px;top:8%;inset-inline-end:7%;animation-duration:5.5s;animation-delay:1.5s}
+@keyframes coinFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(10deg)}}
+@media(max-width:1100px){.coin{display:none}}
+
+.page{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:28px 28px 72px}
+.stack{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+
+/* ===== 3. الرأس التوضيحي والعنوان (الأصل دون تغيير) / Hero artwork & title (original, unchanged) ===== */
+.hero{display:flex;align-items:center;justify-content:center;gap:28px;padding:10px 0 34px;flex-wrap:wrap}
+.hero svg{width:min(260px,60vw);height:auto;flex:none;animation:bob 5s ease-in-out infinite}
+.hero .txt{text-align:center}
+.hero h1{margin:0;font-family:"Fredoka",sans-serif;font-weight:700;font-size:clamp(2.1rem,5.4vw,4.2rem);line-height:1.05;color:var(--h-coral);letter-spacing:.5px;text-shadow:3px 3px 0 var(--h-ink);direction:ltr}
+.hero h1 em{font-style:normal;color:var(--h-ink);text-shadow:3px 3px 0 var(--h-gold)}
+.hero p{margin:12px 0 0;font-size:clamp(1rem,2vw,1.35rem);font-weight:700;color:var(--h-ink)}
+
+/* ===== 4. بطاقات وعناصر عامة / Shared cards & controls ===== */
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-up);border-color:color-mix(in srgb,var(--sand) 45%,var(--line))}
+/* عناوين الأقسام: أكبر وأوضح بخط لالزار الزخرفي / section headings: larger and bolder in the Lalezar display font */
+h2{margin:0;font-family:"Lalezar","Cairo",sans-serif;font-size:1.75rem;font-weight:400;line-height:1.25;letter-spacing:.2px;color:var(--ink);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+/* علامة بلونَي العنوان الرئيسي: مرجاني ثم ذهبي / tag in the main title colours: coral then gold */
+h2::before{content:"";width:9px;height:32px;border-radius:99px;background:linear-gradient(var(--sand),var(--gold))}
+h2 .en{font-size:.55em;font-weight:500;letter-spacing:0}
+.en{font-family:"Fredoka","Nunito",sans-serif;font-weight:500;color:var(--ink2);font-size:.85em}
+label{display:block;font-weight:700;margin-bottom:5px;font-size:.88rem}
+input{width:100%;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:11px 15px;font-weight:600;transition:box-shadow .25s,background .25s,border-color .25s}
+input::placeholder{color:var(--ink2);font-weight:400;opacity:.65}
+input:hover{border-color:color-mix(in srgb,var(--slate) 45%,var(--line))}
+input:focus{outline:0;background:var(--card);border-color:var(--slate);box-shadow:0 0 0 4px color-mix(in srgb,var(--slate) 22%,transparent)}
+.btn{border-radius:14px;padding:11px 22px;font-weight:700;color:var(--on-fill);transition:transform .2s var(--ease),box-shadow .2s var(--ease),filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--cta);box-shadow:0 6px 14px color-mix(in srgb,var(--cta) 32%,transparent)}
+.btn.save{background:var(--sage);box-shadow:0 6px 14px color-mix(in srgb,var(--sage) 30%,transparent)}
+.btn.danger{background:var(--sand-d)}
+.btn.ghost{background:var(--field);color:var(--ink);border:1px solid var(--line)}
+.msg{display:none;margin-top:14px;padding:10px 14px;border-radius:14px;font-weight:700;border:1px solid}
+.msg.show{display:block;animation:rise .35s var(--ease)}
+.msg.error{background:var(--t-sand);border-color:var(--sand)}
+.msg.warn{background:color-mix(in srgb,var(--sand) 9%,var(--t-slate));border-color:var(--slate)}
+.msg.ok{background:var(--t-sage);border-color:var(--sage)}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== 5. لوحة النظرة العامة الموحدة / Unified overview panel (no emojis) ===== */
+.overview{padding:26px 30px 22px}
+.ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.cell{padding:0 8px}
+.cell + .cell{border-inline-start:1px solid var(--line);padding-inline-start:32px}
+/* عناوين بطاقتَي الرصيد والمصاريف / headings of the balance and expenses cells */
+.lbl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:"Lalezar","Cairo",sans-serif;font-size:1.45rem;line-height:1.3;color:var(--ink)}
+.lbl .en{font-size:.62em}
+.lbl::before{content:"";width:10px;height:10px;border-radius:50%}
+.rem .lbl::before{background:var(--sage)}.exp .lbl::before{background:var(--sand)}
+.val{margin-top:4px;font-size:clamp(2rem,4vw,3rem);font-weight:900;line-height:1.15;word-break:break-word}
+.val b{display:inline-block}
+.val b.bump{animation:bump .45s var(--ease)}
+@keyframes bump{40%{transform:scale(1.07)}}
+.val span{font-size:.95rem;margin-inline-start:8px;font-weight:700;color:var(--ink2)}
+.rem .val{color:var(--slate)}.exp .val{color:var(--sand-d)}
+.sub{margin-top:6px;font-size:.84rem;font-weight:600;color:var(--ink2)}
+.ov-bar{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+.ptxt{font-weight:700;font-size:.92rem}
+.track{height:12px;border-radius:99px;background:var(--t-sage);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.track span{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sand),color-mix(in srgb,var(--sand) 75%,var(--card)));transition:width .8s var(--ease),background .4s}
+.track.mid span{background:linear-gradient(90deg,var(--sand),var(--sand-d))}
+.track.high span{background:linear-gradient(90deg,var(--sand-d),color-mix(in srgb,var(--sand-d) 80%,var(--ink)))}
+
+/* ===== 6. شريط الرصيد الابتدائي / Starting-balance strip (always visible) ===== */
+.strip{padding:18px 26px;background:var(--t-slate)}
+.strip-in{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.strip .field{flex:0 1 260px}
+.strip .btns{display:flex;gap:10px;flex-wrap:wrap}
+.strip h2{margin-bottom:0;flex:1 1 220px;align-self:center}
+.confirm{display:none;margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--t-sand);border:1px solid var(--sand);font-weight:600}
+.confirm.show{display:block;animation:rise .3s var(--ease)}
+.confirm .btns{margin-top:10px}
+
+/* ===== 7. شريط إضافة المصروف / One-row expense composer ===== */
+.composer{padding:22px 26px 24px}
+.composer h2{margin-bottom:18px}
+.comp-row{display:grid;grid-template-columns:2fr 1fr auto;gap:14px;align-items:end}
+.comp-row .btn{padding:12px 26px}
+
+/* ===== 8. سجل المصاريف / Expense history ===== */
+.history{padding:22px 26px 14px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.pill{min-width:30px;height:30px;padding:0 11px;display:grid;place-items:center;background:var(--gold);color:#1e293b;border-radius:99px;font-weight:800;font-size:.9rem}
+.list{list-style:none;margin:0;padding:0;max-height:520px;overflow-y:auto}
+.item{display:flex;align-items:center;gap:14px;padding:13px 10px;border-bottom:1px solid var(--line);border-radius:14px;transition:background .25s,transform .3s var(--ease)}
+.item:last-child{border-bottom-color:transparent}
+.item:hover{background:var(--field);transform:translateY(-2px)}
+.item.in{animation:slideIn .55s var(--ease)}
+.item.out{animation:fadeOut .28s ease forwards}
+@keyframes slideIn{from{opacity:0;transform:translateY(-16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadeOut{to{opacity:0;transform:translateX(-30px) scale(.96)}}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;flex:none}
+.ic.food{background:var(--t-sand)}.ic.ride{background:var(--t-slate)}.ic.study{background:var(--t-sage)}.ic.other{background:var(--field);border:1px solid var(--line)}
+.mid{flex:1;min-width:0}.d{font-weight:800;overflow-wrap:anywhere}.t{font-size:.8rem;color:var(--ink2);font-weight:600}
+.a{font-weight:900;color:var(--sand-d);white-space:nowrap;direction:ltr}
+.del{width:36px;height:36px;border-radius:50%;background:transparent;font-size:16px;opacity:.7;transition:background .2s,transform .25s var(--ease),opacity .2s}
+.del:hover{background:var(--t-sand);opacity:1;transform:rotate(-10deg) scale(1.1)}
+.empty{text-align:center;padding:34px 12px;color:var(--ink2);font-weight:700;font-size:.95rem}
+.empty b{display:block;font-size:1.9rem}
+
+@media(max-width:760px){
+  .ov-grid{grid-template-columns:1fr;gap:18px}
+  .cell + .cell{border-inline-start:0;padding-inline-start:8px;border-top:1px solid var(--line);padding-top:16px}
+  .comp-row{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

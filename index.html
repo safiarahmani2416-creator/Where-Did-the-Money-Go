@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Where Did the Money Go? أين ذهبت النقود؟</title>
+  <meta name="claude:search" content="A wide desktop expense tracker on a graph-paper notebook background with an illustrated student and winged wallet. A calm alabaster, sage, slate and sand design: one overview panel with remaining balance, total spent and a progress bar, a starting balance strip, a one-row expense composer and a clean expense history list. Saved in the browser.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fredoka:wght@400;500;600;700&family=Lalezar&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- حلقات الدفتر / Binder rings (filled by JS) -->
+  <div class="rings" id="rings" aria-hidden="true"></div>
+
+  <!-- عملة قابلة لإعادة الاستخدام / reusable coin symbol -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="coin" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="29" fill="#ffb703" stroke="#1e293b" stroke-width="3.5"/>
+      <circle cx="32" cy="32" r="20" fill="#ffd166" stroke="#1e293b" stroke-width="2.5" stroke-dasharray="3 4"/>
+      <text x="32" y="42" font-size="28" font-weight="700" text-anchor="middle" fill="#1e293b" font-family="Fredoka,sans-serif">$</text>
+      <path d="M14 24 A20 20 0 0 1 24 14" fill="none" stroke="#fffdf9" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+  <svg class="coin c1" viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>
+  <svg class="coin c2" viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>
+  <svg class="coin c3" viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>
+  <svg class="coin c4" viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>
+  <svg class="coin c5" viewBox="0 0 64 64" aria-hidden="true"><use href="#coin"/></svg>
+
+  <div class="page">
+
+    <!-- الرأس التوضيحي الأصلي دون أي تغيير / Original hero illustration, unchanged -->
+    <header class="hero">
+      <svg viewBox="0 0 260 230" role="img" aria-label="طالب مع محفظة بجناحين وعملات تطير / Student with a winged wallet and floating coins">
+        <!-- عملات عائمة / floating coins -->
+        <g stroke="#1e293b" stroke-width="3">
+          <circle cx="46" cy="40" r="17" fill="#ffb703"/><text x="46" y="47" font-size="20" font-weight="700" text-anchor="middle" fill="#1e293b" stroke="none" font-family="Fredoka,sans-serif">$</text>
+          <circle cx="222" cy="64" r="14" fill="#ffb703"/><text x="222" y="70" font-size="16" font-weight="700" text-anchor="middle" fill="#1e293b" stroke="none" font-family="Fredoka,sans-serif">$</text>
+          <circle cx="205" cy="14" r="9" fill="#ffd166"/>
+        </g>
+        <path d="M20 90 l5 -12 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5z" fill="#2ec4b6" stroke="#1e293b" stroke-width="2.5"/>
+        <!-- المحفظة المجنحة / winged wallet -->
+        <g stroke="#1e293b" stroke-width="3" stroke-linejoin="round">
+          <path d="M150 72 C120 40 90 52 96 84 C112 70 130 74 150 88z" fill="#fffdf9"/>
+          <path d="M200 72 C230 40 252 52 246 84 C232 70 214 74 200 88z" fill="#fffdf9"/>
+          <rect x="140" y="62" width="70" height="52" rx="12" fill="#e76f51"/>
+          <rect x="186" y="80" width="30" height="18" rx="8" fill="#ffb703"/>
+          <circle cx="198" cy="89" r="3.5" fill="#1e293b" stroke="none"/>
+        </g>
+        <!-- الطالب / student -->
+        <g stroke="#1e293b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M70 215 v-48 q0 -22 22 -22 h8 q22 0 22 22 v48z" fill="#10b981"/>
+          <circle cx="96" cy="112" r="28" fill="#ffd9b8"/>
+          <path d="M66 106 q2 -34 32 -32 q30 0 32 32 q-14 -16 -32 -14 q-18 -2 -32 14z" fill="#1e293b"/>
+          <path d="M60 80 l36 -18 l36 18 l-36 16z" fill="#1e293b"/><path d="M126 84 v18" />
+          <circle cx="86" cy="116" r="3" fill="#1e293b" stroke="none"/><circle cx="106" cy="116" r="3" fill="#1e293b" stroke="none"/>
+          <path d="M88 128 q8 7 16 0" fill="none"/>
+          <path d="M120 160 q22 -10 28 -44" fill="none"/>
+        </g>
+        <ellipse cx="96" cy="222" rx="48" ry="5" fill="#1e293b" opacity=".12"/>
+      </svg>
+      <div class="txt">
+        <h1>WHERE DID<br><em>THE MONEY GO?</em></h1>
+        <p>أين ذهبت النقود؟ — متتبع الرصيد والمصاريف اليومية</p>
+      </div>
+    </header>
+
+    <div class="stack">
+
+      <!-- 1) لوحة النظرة العامة: الرصيد والمصاريف وشريط التقدم / Overview: balance, expenses, progress -->
+      <section class="card overview" aria-live="polite">
+        <div class="ov-grid">
+          <div class="cell rem">
+            <div class="lbl">الرصيد المتبقي <span class="en">Remaining Balance</span></div>
+            <div class="val"><b id="remaining">0</b><span>DZD</span></div>
+            <div class="sub" id="ofStart"></div>
+          </div>
+          <div class="cell exp">
+            <div class="lbl">إجمالي المصاريف <span class="en">Total Expenses</span></div>
+            <div class="val"><b id="total">0</b><span>DZD</span></div>
+            <div class="sub" id="cnt"></div>
+          </div>
+        </div>
+        <div class="ov-bar">
+          <div class="ptxt" id="ptxt"></div>
+          <div class="track" id="track"><span id="fill"></span></div>
+        </div>
+      </section>
+
+      <!-- 2) الرصيد الابتدائي: شريط ظاهر دائماً / Starting balance: always-visible strip -->
+      <section class="card strip">
+        <div class="strip-in">
+          <h2>الرصيد الابتدائي <span class="en">Starting Balance (DZD)</span></h2>
+          <div class="field"><label for="startInput">المبلغ (دج) <span class="en">Amount</span></label><input id="startInput" type="number" min="0" step="any" inputmode="decimal"></div>
+          <div class="btns">
+            <button class="btn save" id="saveStart" type="button">حفظ / Save</button>
+            <button class="btn ghost" id="resetBtn" type="button">إعادة ضبط / Reset</button>
+          </div>
+        </div>
+        <div class="confirm" id="confirmBox">
+          سيتم مسح كل المصاريف وإرجاع الرصيد الابتدائي. هل أنت متأكد؟ <span class="en">Clear all expenses and restore the starting balance?</span>
+          <div class="btns"><button class="btn danger" id="yes" type="button">نعم، امسح / Yes, clear</button><button class="btn ghost" id="no" type="button">إلغاء / Cancel</button></div>
+        </div>
+        <div class="msg" id="startMsg" role="status"></div>
+      </section>
+
+      <!-- 3) مصروف جديد: صف واحد / New expense: a single row -->
+      <section class="card composer" id="formcard">
+        <h2>مصروف جديد <span class="en">New Expense</span></h2>
+        <div class="comp-row">
+          <div class="field"><label for="desc">الوصف <span class="en">Description</span></label><input id="desc" maxlength="60" autocomplete="off" placeholder="مثال: الأكل، طاكسي، طباعة..."></div>
+          <div class="field"><label for="amount">المبلغ (دج) <span class="en">Amount (DZD)</span></label><input id="amount" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+          <button class="btn main" id="add" type="button">تسجيل المصروف 🚀 <span class="en" style="color:inherit;opacity:.85">Record Expense</span></button>
+        </div>
+        <div class="msg" id="msg" role="alert"></div>
+      </section>
+
+      <!-- 4) سجل المصاريف / Expense history -->
+      <section class="card history">
+        <div class="head"><h2>سجل المصاريف <span class="en">Expense History</span></h2><span class="pill" id="count">0</span></div>
+        <ul class="list" id="list"></ul>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
